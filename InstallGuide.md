@@ -72,6 +72,9 @@ Platform for Bonita let's you install any Bonita process via the "Bonita UXP" pa
 !images/worddav086d1c11bc68c99abfecbc7fe17ca558.png|height=296,width=624! 
 
 *Figure 7 leave application start page* 
-h1.{anchor:_Toc297897636}Migrating from an existing BOS install 
+
+# Migrating from an existing BOS install 
+
 If you are an existing BOS-SP customer, you may want reuse your processes done in BOS standalone inside Platform for Bonita. This requires a straightforward migration procedure that is detailed in the migration toolkit delivered in this package. 
+
 Open "bos-migration/doc/index.hml" for full instructions.
