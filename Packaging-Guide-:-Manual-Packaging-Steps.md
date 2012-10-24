@@ -1,10 +1,4 @@
 
-
-
-
-
- Manual Packaging Steps
-=======================
 This extension is created to make easier the integration of Bonita within eXo Platform.
 We are going to explain the steps of integration in this document.
 
