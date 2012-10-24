@@ -1,4 +1,3 @@
-
 This extension is created to make easier the integration of Bonita within eXo Platform.
 We are going to explain the steps of integration in this document.
 
@@ -183,7 +182,7 @@ Remplace the configuration of the old setenv.bat by
 
 4) Step 4 : Add Bonita Folder
 ------------- 
-Move the folder "bonita" wich contains the bonita database configuration under {"PROJECT_HOME}/ressources/" to  "/{PLF_HOME}"
+Unzip "bonita-extension-resources-3.5.5-SNAPSHOT.jar" and Move the folder "bonita" wich contains the bonita database configuration under {"PROJECT_HOME}/ressources/" to  "/{PLF_HOME}"
 
 
 5) Step 5 : Add h2 jar
