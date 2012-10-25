@@ -1,10 +1,10 @@
 This extension is created to make easier the integration of Bonita within eXo Platform.
 We are going to explain the steps of integration in this document.
 
-# Changes in bonita.war
+## Changes in bonita.war
 
 
-## Add the authentication filter
+### Add the authentication filter
 
 From ```BOS-5.7.2-deploy``` choose the ```bonita.war``` "with_execution_engine_without_client" and modifiy it as follows:
 
@@ -23,13 +23,12 @@ From ```BOS-5.7.2-deploy``` choose the ```bonita.war``` "with_execution_engine_w
 				  
 - ADD the ```bonita-extension-compnent-api-filter-3.5.5-SNAPSHOT.jar``` in ```/WEB-INF/lib``` 
 
-## Override the Bonita XP Look and Feel
+### Override the Bonita XP Look and Feel
 If you want the Bonita console look and feel to fit with Platform, you must overwrite somes files in bonita.war:
 
    - Unzip the jar ```bonita-extension-resources-3.5.5-SNAPSHOT.jar``` in ```BONITA-RESOURCES``` folder, then copy files over an exploded ```bonita.war```:
 
-```
-    cp BONITA-RESOURCES/WEB-INF/classes/html/bonita_default_confirm.html bonita.war/WEB-INF/classes/html/bonita_default_confirm.html
+```cp BONITA-RESOURCES/WEB-INF/classes/html/bonita_default_confirm.html bonita.war/WEB-INF/classes/html/bonita_default_confirm.html
     cp BONITA-RESOURCES/WEB-INF/classes/org/bonitasoft/console/public/admin.html bonita.war/WEB-INF/classes/org/bonitasoft/console/public/admin.html
     cp BONITA-RESOURCES/WEB-INF/classes/org/bonitasoft/console/public/BonitaConsole.html bonita.war/WEB-INF/classes/org/bonitasoft/console/public/BonitaConsole.html
     cp BONITA-RESOURCES/WEB-INF/classes/org/bonitasoft/console/public/css/bonita_forms.css bonita.war/WEB-INF/classes/org/bonitasoft/console/public/css/bonita_forms.css
@@ -49,11 +48,11 @@ If you want the Bonita console look and feel to fit with Platform, you must over
 - Rezip ```bonita.war``` and move it to  ```{PLF_HOME}/webapp```
 	 
 	 
-# Changes in bonita-server-rest.war
+## Changes in bonita-server-rest.war
 - ADD the jar ```bonita-server-auth-5.7.2.jar``` in ```/WEB-INF/lib``` of ```bonita-server-rest.war```.
 - After modification, add ```bonita-server-rest.war``` into  ```{PLF_HOME}/webapp```.
 
-# Changes in eXo configuration files
+## Changes in eXo Platform
 
 - Add the bonita datasource configuration in ```{PLF_HOME}/conf/context.xml``` :
 
@@ -133,31 +132,23 @@ If you want the Bonita console look and feel to fit with Platform, you must over
 
 - Edit ```{PLF_HOME}/bin/setenv.bat```  to pass a few system properties 
 
+```
+    set BPM_HOSTNAME=localhost
+    set BPM_HTTP_PORT=8080
+    set BPM_URI=http://%BPM_HOSTNAME%:%BPM_HTTP_PORT%
 
-				set BPM_HOSTNAME=localhost
-				set BPM_HTTP_PORT=8080
-				set BPM_URI=http://%BPM_HOSTNAME%:%BPM_HTTP_PORT%
-				rem set BPM_URI=http://%BPM_HOSTNAME%
+    set BPM_OPTS=-Dorg.exoplatform.runtime.conf.gatein.host=%BPM_HOSTNAME% %BPM_OPTS%
+    set BPM_OPTS=-Dorg.exoplatform.runtime.conf.gatein.port=%BPM_HTTP_PORT% %BPM_OPTS%
+    set BPM_OPTS=-Dorg.exoplatform.runtime.conf.gatein.portal=portal %BPM_OPTS%
+    set BPM_OPTS=-Dorg.exoplatform.runtime.conf.cas.server.name=%BPM_URI% %BPM_OPTS%
+    set BONITA_HOME=-DBONITA_HOME=%CATALINA_HOME%\bonita
+    set REST=-Dorg.ow2.bonita.rest-server-address=%BPM_URI%/bonita-server-rest -Dorg.ow2.bonita.api-type=REST
+    set CATALINA_OPTS=%CATALINA_OPTS% %BONITA_HOME% %REST% %BPM_OPTS%
+```
 
-				set BPM_OPTS=-Dorg.exoplatform.runtime.conf.gatein.host=%BPM_HOSTNAME% %BPM_OPTS%
-				set BPM_OPTS=-Dorg.exoplatform.runtime.conf.gatein.port=%BPM_HTTP_PORT% %BPM_OPTS%
-				set BPM_OPTS=-Dorg.exoplatform.runtime.conf.gatein.portal=portal %BPM_OPTS%
+- Unzip ```bonita-extension-resources-3.5.5-SNAPSHOT.jar``` and move the ```bonita/``` folder wich contains the bonita database configuration under ```/ressources/``` to  ```/{PLF_HOME}```
 
-				set BPM_OPTS=-Dorg.exoplatform.runtime.conf.cas.server.name=%BPM_URI% %BPM_OPTS%
-
-				set BONITA_HOME=-DBONITA_HOME=%CATALINA_HOME%\bonita
-				set REST=-Dorg.ow2.bonita.rest-server-address=%BPM_URI%/bonita-server-rest -Dorg.ow2.bonita.api-type=REST
-
-				set CATALINA_OPTS=%CATALINA_OPTS% %BONITA_HOME% %REST% %BPM_OPTS%
-
-
-# Add Bonita Folder
-
-Unzip ```bonita-extension-resources-3.5.5-SNAPSHOT.jar``` and move the ```bonita/``` folder wich contains the bonita database configuration under ```/ressources/``` to  ```/{PLF_HOME}```
-
-
-# Add h2 jar
-Move ```h2-1.2.139.jar``` under ```/BOS-5.7.2-Tomcat-6.0.33/lib/bonita``` to ```/{PLF_HOME}/lib```
+- Move ```h2-1.2.139.jar``` under ```/BOS-5.7.2-Tomcat-6.0.33/lib/bonita``` to ```/{PLF_HOME}/lib```
 
 
 
