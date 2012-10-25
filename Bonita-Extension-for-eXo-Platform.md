@@ -1,5 +1,3 @@
-Bonita Extension for eXo Platform
------
 
 This extension for eXo Platform integrates Bonita BPM engine and features :
 * A Process List gadget that lists available business processes
@@ -13,8 +11,7 @@ This extension for eXo Platform integrates Bonita BPM engine and features :
 
 Build Instructions
 -----
-
-see the [README](https://github.com/exo-addons/bonita-extension/blob/master/README.md)
+See the [README](https://github.com/exo-addons/bonita-extension/blob/master/README.md).
 
 Getting Started
 -----
