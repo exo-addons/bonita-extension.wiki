@@ -37,41 +37,25 @@ Platform for Bonita let's you install any Bonita process via the "Bonita UXP" pa
 * Access to the portal, http://localhost:8080/portal/intranet 
 * Login with "root/gtn" user or "admin/bpm" 
 * Go to the page "BPM" 
-
-
-![Acces To BonitaXP Menu](https://github.com/exo-addons/bonita-extension/blob/master/ressources/src/main/resources/images/worddavd9e288ae0def9795ffe11124d2dc0c6a.png)
-
-
+![Acces To Bonita XP Menu](https://github.com/exo-addons/bonita-extension/blob/master/ressources/src/main/resources/images/worddavd9e288ae0def9795ffe11124d2dc0c6a.png)
 * You will find a link "Administration" at the top right of the page to allow you to administrate the bonita engine. Click on this link. 
 
-!images/worddav9ecb05506b017447b43b2016b50f54be.png|height=296,width=624! 
+![UXP HomePage](https://github.com/exo-addons/bonita-extension/blob/master/ressources/src/main/resources/images/worddav9ecb05506b017447b43b2016b50f54be.png)
 
-*Figure 2.UXP homepage* 
+![Administration view](https://github.com/exo-addons/bonita-extension/blob/master/ressources/src/main/resources/images/worddavc31004453ce8dcaa4e8662dd781309eb.png)
 
-
-!images/worddavc31004453ce8dcaa4e8662dd781309eb.png|height=296,width=624! 
-
-*Figure 3 Administration view* 
 * Click on "install" buttom to have a popup that will allow us to select the "bar" file to be installed on the engine. On this case, we will installe the "leave application" process. See the screen. 
 
-!images/worddav19fa6b6976491930a7e179c3ae24ca6c.png|height=296,width=624! 
-
-*Figure 4 install Process* 
+![Install Process](https://github.com/exo-addons/bonita-extension/blob/master/ressources/src/main/resources/images/worddav19fa6b6976491930a7e179c3ae24ca6c.png)
 * As shown below, the process appears in the list, indicating the install has been done successfully. 
+![View Installed Process](https://github.com/exo-addons/bonita-extension/blob/master/ressources/src/main/resources/images/worddav6fa51b590c84fd1d72684c8dc9e34d0d.png)
 
-!images/worddav6fa51b590c84fd1d72684c8dc9e34d0d.png|height=296,width=624! 
-
-*Figure 5 view installed process* 
 * Return to the intranet homepage: 
 
-!images/worddav43da5db2354f2b690330f86d6fc3166a.png|height=296,width=624! 
-
-*Figure 6 intranet homepage* 
+![Intranet HomePage](https://github.com/exo-addons/bonita-extension/blob/master/ressources/src/main/resources/images/worddav43da5db2354f2b690330f86d6fc3166a.png)
 * To start this process, click on the appropriate link showed on the gadget "process list". 
 
-!images/worddav086d1c11bc68c99abfecbc7fe17ca558.png|height=296,width=624! 
-
-*Figure 7 leave application start page* 
+![Leave Application Start Page](https://github.com/exo-addons/bonita-extension/blob/master/ressources/src/main/resources/images/worddav086d1c11bc68c99abfecbc7fe17ca558.png)
 
 # Migrating from an existing BOS install 
 
