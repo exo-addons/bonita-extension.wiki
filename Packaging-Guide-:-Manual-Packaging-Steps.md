@@ -9,41 +9,44 @@ We are going to explain the steps of integration in this document.
 From ```BOS-5.7.2-deploy``` choose the ```bonita.war``` "with_execution_engine_without_client" and modifiy it as follows:
 
 - Add this filter to ```web.xml``` :    
-	 
-                   <filter>    
-                        <filter-name>Web Authentication Filter</filter-name>
-                       <filter-class>org.exoplatform.bonitasoft.filter.SetCredentialsInSessionFilter</filter-class>
-                    </filter>
-                  <filter-mapping>
-                        <filter-name>Web Authentication Filter</filter-name>
-                        <url-pattern>/*</url-pattern>
-                  </filter-mapping>
-				  
+
+```xml	 
+<filter>    
+  <filter-name>Web Authentication Filter</filter-name>
+  <filter-class>org.exoplatform.bonitasoft.filter.SetCredentialsInSessionFilter</filter-class>
+</filter>
+<filter-mapping>
+  <filter-name>Web Authentication Filter</filter-name>
+  <url-pattern>/*</url-pattern>
+</filter-mapping>				  
+```
 				  
 - ADD the ```bonita-extension-compnent-api-filter-3.5.5-SNAPSHOT.jar``` in ```/WEB-INF/lib``` 
 
 ## Override the Bonita XP Look and Feel
 If you want the Bonita console look and feel to fit with Platform, you must overwrite somes files in bonita.war:
 
-   - Unzip the jar ```bonita-extension-resources-3.5.5-SNAPSHOT.jar``` in ```{BONITA-RESOURCES}``` folder
-   - Move ```{BONITA-RESOURCES}/WEB-INF/classes/html/bonita_default_confirm.html``` to ```{bonita.war}/WEB-INF/classes/html/bonita_default_confirm.html```
-   - Move ```{BONITA-RESOURCES}/WEB-INF/classes/org/bonitasoft/console/public/admin.html``` to ```{bonita.war}/WEB-INF/classes/org/bonitasoft/console/public/admin.html```
-  - Move ```{BONITA-RESOURCES}/WEB-INF/classes/org/bonitasoft/console/public/BonitaConsole.html``` to ```{bonita.war}/WEB-INF/classes/org/bonitasoft/console/public/BonitaConsole.html```
-  - Move ```{BONITA-RESOURCES}/WEB-INF/classes/org/bonitasoft/console/public/css/bonita_forms.css``` to ```{bonita.war}/WEB-INF/classes/org/bonitasoft/console/public/css/bonita_forms.css```
-  - Move ```{BONITA-RESOURCES}/WEB-INF/classes/org/bonitasoft/console/public/css/BonitaConsole.css``` to ```{bonita.war}/WEB-INF/classes/org/bonitasoft/console/public/css/BonitaConsole.css```
-  - Move ```{BONITA-RESOURCES}/WEB-INF/classes/org/bonitasoft/console/public/css/BonitaConsoleExt.css``` to ```{bonita.war}/WEB-INF/classes/org/bonitasoft/console/public/css/BonitaConsoleExt.css```
-  - Move ```{BONITA-RESOURCES}/console/gwt/chrome/chrome.css``` to ```{bonita.war}/console/gwt/chrome/chrome.css```
-  - Move ```{BONITA-RESOURCES}/console/BonitaConsole.html``` to ```{bonita.war}/console/BonitaConsole.html```
-  - Move ```{BONITA-RESOURCES}/console/admin.html``` to ```{bonita.war}/console/admin.html```
-  - Move ```{BONITA-RESOURCES}/console/css/bonita_form_application_default.css``` to ```{bonita.war}//console/css/bonita_form_application_default.css```
-   - Move ```{BONITA-RESOURCES}/console/css/bonita_form_page_default.css``` to ```{bonita.war}/console/css/bonita_form_page_default.css```
-  - Move ```{BONITA-RESOURCES}/console/css/bonita_forms.css``` to ```{bonita.war}/console/css/bonita_forms.css```
-  - Move ```{BONITA-RESOURCES}/console/css/BonitaConsole.css``` to ```{bonita.war}/console/css/BonitaConsole.css```
-  - Move ```{BONITA-RESOURCES}/console/css/BonitaConsoleExt.css``` to ```{bonita.war}/console/css/BonitaConsoleExt.css```
-   - Move ```{BONITA-RESOURCES}/console/css/logon.css``` to ```{bonita.war}/console/css/logon.css```
+   - Unzip the jar ```bonita-extension-resources-3.5.5-SNAPSHOT.jar``` in ```BONITA-RESOURCES``` folder, then copy files over an exploded ```bonita.war```:
 
+```
+    cp BONITA-RESOURCES/WEB-INF/classes/html/bonita_default_confirm.html bonita.war/WEB-INF/classes/html/bonita_default_confirm.html
+    cp BONITA-RESOURCES/WEB-INF/classes/org/bonitasoft/console/public/admin.html bonita.war/WEB-INF/classes/org/bonitasoft/console/public/admin.html
+    cp BONITA-RESOURCES/WEB-INF/classes/org/bonitasoft/console/public/BonitaConsole.html bonita.war/WEB-INF/classes/org/bonitasoft/console/public/BonitaConsole.html
+    cp BONITA-RESOURCES/WEB-INF/classes/org/bonitasoft/console/public/css/bonita_forms.css bonita.war/WEB-INF/classes/org/bonitasoft/console/public/css/bonita_forms.css
+    cp BONITA-RESOURCES/WEB-INF/classes/org/bonitasoft/console/public/css/BonitaConsole.css bonita.war/WEB-INF/classes/org/bonitasoft/console/public/css/BonitaConsole.css
+    cp BONITA-RESOURCES/WEB-INF/classes/org/bonitasoft/console/public/css/BonitaConsoleExt.css bonita.war/WEB-INF/classes/org/bonitasoft/console/public/css/BonitaConsoleExt.css
+    cp BONITA-RESOURCES/console/gwt/chrome/chrome.css bonita.war/console/gwt/chrome/chrome.css
+    cp BONITA-RESOURCES/console/BonitaConsole.html bonita.war/console/BonitaConsole.html
+    cp BONITA-RESOURCES/console/admin.html bonita.war/console/admin.html
+    cp BONITA-RESOURCES/console/css/bonita_form_application_default.css bonita.war/console/css/bonita_form_application_default.css
+    cp BONITA-RESOURCES/console/css/bonita_form_page_default.css bonita.war/console/css/bonita_form_page_default.css
+    cp BONITA-RESOURCES/console/css/bonita_forms.css bonita.war/console/css/bonita_forms.css
+    cp BONITA-RESOURCES/console/css/BonitaConsole.css bonita.war/console/css/BonitaConsole.css
+    cp BONITA-RESOURCES/console/css/BonitaConsoleExt.css bonita.war/console/css/BonitaConsoleExt.css
+    cp BONITA-RESOURCES/console/css/logon.css bonita.war/console/css/logon.css
+```
    
-- After modification, add bonita.war into  ```{PLF_HOME}/webapp```
+- Rezip ```bonita.war``` and move it to  ```{PLF_HOME}/webapp```
 	 
 	 
 # Changes in bonita-server-rest.war
@@ -75,7 +78,7 @@ If you want the Bonita console look and feel to fit with Platform, you must over
               username="bonita" 
               password="bpm"              
               driverClassName="org.h2.Driver"
-    url="jdbc:h2:file:${BONITA_HOME}/server/default/work/databases/bonita_journal.db;FILE_LOCK=NO;MVCC=TRUE;DB_CLOSE_ON_EXIT=TRUE"/>     
+                  url="jdbc:h2:file:${BONITA_HOME}/server/default/work/databases/bonita_journal.db;FILE_LOCK=NO;MVCC=TRUE;DB_CLOSE_ON_EXIT=TRUE"/>     
 
      <Resource name="bonita/default/history"  
               auth="Container"  
@@ -97,7 +100,7 @@ If you want the Bonita console look and feel to fit with Platform, you must over
               username="bonita" 
               password="bpm"
               driverClassName="org.h2.Driver"                  
-    url="jdbc:h2:file:${BONITA_HOME}/server/default/work/databases/bonita_history.db;FILE_LOCK=NO;MVCC=TRUE;DB_CLOSE_ON_EXIT=TRUE"/>
+                  url="jdbc:h2:file:${BONITA_HOME}/server/default/work/databases/bonita_history.db;FILE_LOCK=NO;MVCC=TRUE;DB_CLOSE_ON_EXIT=TRUE"/>
 ```
 
 - Add bonita's authentication configuration in ```{PLF_HOME}/conf/jaas.xml```
