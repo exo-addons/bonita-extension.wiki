@@ -6,7 +6,7 @@ We are going to explain the steps of integration in this document.
 
 ## Add the authentication filter
 
-Choose from "Bonita Open Solution Deployement" the ```bonita.war``` "with_execution_engine_without_client" and modifiy it as follows:
+From ```BOS-5.7.2-deploy``` choose the ```bonita.war``` "with_execution_engine_without_client" and modifiy it as follows:
 
 - Add this filter to ```web.xml``` :    
 	 
@@ -48,20 +48,14 @@ If you want the Bonita console look and feel to fit with Platform, you must over
 	 
 # Changes in bonita-server-rest.war
 - ADD the jar ```bonita-server-auth-5.7.2.jar``` in ```/WEB-INF/lib``` of ```bonita-server-rest.war```.
-- After modification, add ```bonita-server-rest.war``` into  "{PLF_HOME}/webapp".
-
-
+- After modification, add ```bonita-server-rest.war``` into  ```{PLF_HOME}/webapp```.
 
 # Changes in eXo configuration files
 
+- Add the bonita datasource configuration in ```{PLF_HOME}/conf/context.xml``` :
 
-- Edit ```{PLF_HOME}/conf/context.xml``` :
-
-Add the datasource configuration of bonita
-   
-   
-             <!-- Configure Datasource -->
-    <Resource name="bonita/default/journal"  
+```xml
+<Resource name="bonita/default/journal"  
               auth="Container"  
               type="javax.sql.DataSource" 
               maxActive="100"  
@@ -80,10 +74,10 @@ Add the datasource configuration of bonita
               logAbandoned="true" 
               username="bonita" 
               password="bpm"              
-              driverClassName="org.h2.Driver"               url="jdbc:h2:file:${BONITA_HOME}/server/default/work/databases/bonita_journal.db;FILE_LOCK=NO;MVCC=TRUE;DB_CLOSE_ON_EXIT=TRUE"/>
-   
-      
-      <Resource name="bonita/default/history"  
+              driverClassName="org.h2.Driver"
+    url="jdbc:h2:file:${BONITA_HOME}/server/default/work/databases/bonita_journal.db;FILE_LOCK=NO;MVCC=TRUE;DB_CLOSE_ON_EXIT=TRUE"/>     
+
+     <Resource name="bonita/default/history"  
               auth="Container"  
               type="javax.sql.DataSource" 
               maxActive="100"  
@@ -102,12 +96,11 @@ Add the datasource configuration of bonita
               logAbandoned="true" 
               username="bonita" 
               password="bpm"
-              driverClassName="org.h2.Driver"               url="jdbc:h2:file:${BONITA_HOME}/server/default/work/databases/bonita_history.db;FILE_LOCK=NO;MVCC=TRUE;DB_CLOSE_ON_EXIT=TRUE"/>
+              driverClassName="org.h2.Driver"                  
+    url="jdbc:h2:file:${BONITA_HOME}/server/default/work/databases/bonita_history.db;FILE_LOCK=NO;MVCC=TRUE;DB_CLOSE_ON_EXIT=TRUE"/>
+```
 
-
-- ```{PLF_HOME}/conf/jaas.xml```
-
-Add the authentication's configuration of bonita  
+- Add bonita's authentication configuration in ```{PLF_HOME}/conf/jaas.xml```
 
 
 			      /**
@@ -135,44 +128,8 @@ Add the authentication's configuration of bonita
 				};
 
 
-- ```{PLF_HOME}/bin/setenv.bat``` (or setenv.sh)
+- Edit ```{PLF_HOME}/bin/setenv.bat```  to pass a few system properties 
 
-Replace the configuration of the old ```setenv.bat``` by
-
-
-				@REM
-				@REM Copyright (C) 2011 eXo Platform SAS.
-				@REM
-				@REM This is free software; you can redistribute it and/or modify it
-				@REM under the terms of the GNU Lesser General Public License as
-				@REM published by the Free Software Foundation; either version 2.1 of
-				@REM the License, or (at your option) any later version.
-				@REM
-				@REM This software is distributed in the hope that it will be useful,
-				@REM but WITHOUT ANY WARRANTY; without even the implied warranty of
-				@REM MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
-				@REM Lesser General Public License for more details.
-				@REM
-				@REM You should have received a copy of the GNU Lesser General Public
-				@REM License along with this software; if not, write to the Free
-				@REM Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA
-				@REM 02110-1301 USA, or see the FSF site: http://www.fsf.org.
-				@REM
-
-				@REM production script to set environment variables for eXo Platform
-
-				rem Sets some variables
-				set LOG_OPTS=-Dorg.apache.commons.logging.Log=org.apache.commons.logging.impl.SimpleLog
-				set SECURITY_OPTS=-Djava.security.auth.login.config=..\conf\jaas.conf
-				set EXO_OPTS=-Dexo.product.developing=false -Dexo.conf.dir.name=gatein\conf
-				set IDE_OPTS=-Djavasrc=$JAVA_HOME/src.zip -Djre.lib=$JAVA_HOME/jre/lib
-
-				set res=false
-				if "%EXO_PROFILES%" == "" set res=true
-				if "%EXO_PROFILES%" == "-Dexo.profiles=default" set res=true
-				if "%res%"=="true" (
-					set EXO_PROFILES=-Dexo.profiles=default
-				)
 
 				set BPM_HOSTNAME=localhost
 				set BPM_HTTP_PORT=8080
@@ -188,7 +145,7 @@ Replace the configuration of the old ```setenv.bat``` by
 				set BONITA_HOME=-DBONITA_HOME=%CATALINA_HOME%\bonita
 				set REST=-Dorg.ow2.bonita.rest-server-address=%BPM_URI%/bonita-server-rest -Dorg.ow2.bonita.api-type=REST
 
-				set CATALINA_OPTS=-Xms256m -Xmx1024m -XX:MaxPermSize=256m %CATALINA_OPTS% %LOG_OPTS% %SECURITY_OPTS% %EXO_OPTS% %IDE_OPTS% %EXO_PROFILES% %BONITA_HOME% %REST% %BPM_OPTS%
+				set CATALINA_OPTS=%CATALINA_OPTS% %BONITA_HOME% %REST% %BPM_OPTS%
 
 
 # Add Bonita Folder
