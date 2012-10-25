@@ -1,11 +1,13 @@
-This extension is created to make easier the integration of Bonita within eXo Platform.
-We are going to explain the steps of integration in this document.
+This document will guide you through the steps of packaging the bonita extension on Platform 3.5.
+
+
+# Required Downloads
 
 1. Download [eXo Platform 3.5.5](http://www.exoplatform.com/exo-platform-3.5-trial/eXo-Platform-3.5.zip) and unzip it to ```{PLF_HOME}```.
 2. Download [Bonita Open Solution Deployement (BOS-5.7.2-deploy.zip)](http://www.bonitasoft.com/products/BPM_downloads/all) and unzip it to ```BOS-5.7.2-deploy```
 
+# Packaging 
 ## Changes in bonita.war
-
 
 ### Add the authentication filter
 
