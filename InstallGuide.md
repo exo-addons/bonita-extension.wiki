@@ -39,9 +39,9 @@ Platform for Bonita let's you install any Bonita process via the "Bonita UXP" pa
 * Go to the page "BPM" 
 
 
-!images/worddavd9e288ae0def9795ffe11124d2dc0c6a.png|height=320,width=623! 
+![Acces To BonitaXP Menu](https://github.com/exo-addons/bonita-extension/blob/master/ressources/src/main/resources/images/worddavd9e288ae0def9795ffe11124d2dc0c6a.png)
 
-*Figure 1 ![Acces to "BonitaXP" menu](D:\java\eXo-projects-git\Bonita\Bonita-extension\bonita-extension\doc\installguide\src\main\resources\wikbook\images/worddavd9e288ae0def9795ffe11124d2dc0c6a.png) 
+
 * You will find a link "Administration" at the top right of the page to allow you to administrate the bonita engine. Click on this link. 
 
 !images/worddav9ecb05506b017447b43b2016b50f54be.png|height=296,width=624! 
