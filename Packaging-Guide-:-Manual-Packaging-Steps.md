@@ -1,11 +1,10 @@
 This extension is created to make easier the integration of Bonita within eXo Platform.
 We are going to explain the steps of integration in this document.
 
-1)Step 1 : Modification in bonita.war
--------------
+# Changes in bonita.war
 
 
-- Choose from "Bonita Open Solution Deployement" the bonita.war "with_execution_engine_without_client" and modifies it as follows:
+- Choose from "Bonita Open Solution Deployement" the bonita.war "with_execution_engine_without_client" and modifiy it as follows:
 
      - Add "web authentication filter" in web.xml :    
 	 
@@ -21,7 +20,7 @@ We are going to explain the steps of integration in this document.
 				  
 	 - ADD the "bonita-extension-compnent-api-filter-3.5.5-SNAPSHOT.jar" in "/WEB-INF/lib" of bonita.war.
 
-- To improve the BonitaXP UI and to be similar as PLF UI,Must overwrite somes files in bonita.war:
+- If you want the Bonita console look and feel to fit with Platform, you must overwrite somes files in bonita.war:
 
    - Unzip the jar "bonita-extension-resources-3.5.5-SNAPSHOT.jar" in {BONITA-RESOURCES} folder
    - Move "{BONITA-RESOURCES}/WEB-INF/classes/html/bonita_default_confirm.html" to "{bonita.war}/WEB-INF/classes/html/bonita_default_confirm.html"
@@ -41,22 +40,19 @@ We are going to explain the steps of integration in this document.
    - Move "{BONITA-RESOURCES}/console/css/logon.css" to "{bonita.war}/console/css/logon.css"
 
    
-- After modification, Add bonita.war into  "{PLF_HOME}/webapp"
+- After modification, add bonita.war into  "{PLF_HOME}/webapp"
 	 
 	 
-2)Step 2 : Modification in bonita-server-rest.war
-------------- 
-
+# Changes in bonita-server-rest.war
 - ADD the jar "bonita-server-auth-5.7.2.jar" in "/WEB-INF/lib" of bonita-server-rest.war.
-
-- After modification, Add bonita-server-rest.war into  "{PLF_HOME}/webapp".
-
+- After modification, add bonita-server-rest.war into  "{PLF_HOME}/webapp".
 
 
-3)Step 3 : Modification of plf configuration files
-------------- 
 
-3.1) {PLF_HOME}/conf/context.xml :
+# Changes in eXo configuration files
+
+
+- {PLF_HOME}/conf/context.xml :
 
 Add the datasource configuration of bonita
    
@@ -114,12 +110,12 @@ Add the datasource configuration of bonita
 
 
 
-3.2) {PLF_HOME}/conf/jaas.xml
+- {PLF_HOME}/conf/jaas.xml
 
 Add the authentication's configuration of bonita  
 
 
-								/**
+			      /**
 				* Performs the authentication of the users using the authentication
 				* service configured in Bonita environment configuration file
 				*/
@@ -144,9 +140,9 @@ Add the authentication's configuration of bonita
 				};
 
 
-3.3) {PLF_HOME}/bin/setenv.bat
+- {PLF_HOME}/bin/setenv.bat
 
-Remplace the configuration of the old setenv.bat by
+Replace the configuration of the old setenv.bat by
 
 
 				@REM
@@ -200,17 +196,16 @@ Remplace the configuration of the old setenv.bat by
 				set CATALINA_OPTS=-Xms256m -Xmx1024m -XX:MaxPermSize=256m %CATALINA_OPTS% %LOG_OPTS% %SECURITY_OPTS% %EXO_OPTS% %IDE_OPTS% %EXO_PROFILES% %BONITA_HOME% %REST% %BPM_OPTS%
 
 
-4) Step 4 : Add Bonita Folder
-------------- 
-Unzip "bonita-extension-resources-3.5.5-SNAPSHOT.jar" and Move the folder "bonita" wich contains the bonita database configuration under "/ressources/" to  "/{PLF_HOME}"
+# Add Bonita Folder
+
+Unzip "bonita-extension-resources-3.5.5-SNAPSHOT.jar" and move the "bonita/" folder wich contains the bonita database configuration under "/ressources/" to  "/{PLF_HOME}"
 
 
-5) Step 5 : Add h2 jar
-------------- 
+# Add h2 jar
 Move "h2-1.2.139.jar" i under "/BOS-5.7.2-Tomcat-6.0.33/lib/bonita" to "/{PLF_HOME}/lib"
 
 
 
 Going Further
 =============
-learn more about using the features in the UserGuide and InstallGuide Manuals.
+Continue with [Install Guide](InstallGuide) then finish with the [User Guide](UserGuide).
