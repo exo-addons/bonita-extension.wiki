@@ -25,7 +25,7 @@ This bundle works on two databases:
 * HSQL, for Platform. 
 * H2, for Bonita. 
 
-## PLF database 
+## eXo Platform database 
 To change the database used by Platform, please refer to the Platform administrator guide: [Data Base Configuration](http://docs.exoplatform.org/PLF35/index.jsp?topic=/org.exoplatform.doc.35/bk02ch03s02.html).
 ## Bonita database 
 In the Platform for Bonita tomcat bundle, bonita database configuration can be found under "tomcat/bonita/server/default/conf" in "bonita-history.properties" and "bonita-journal.properties". These files contain some sample configurations for supported databases (MYSQL, POSTGRESQL, ORACLE).  
