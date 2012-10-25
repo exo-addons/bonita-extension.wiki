@@ -4,9 +4,11 @@ We are going to explain the steps of integration in this document.
 # Changes in bonita.war
 
 
-- Choose from "Bonita Open Solution Deployement" the bonita.war "with_execution_engine_without_client" and modifiy it as follows:
+## Add the authentication filter
 
-     - Add "web authentication filter" in web.xml :    
+Choose from "Bonita Open Solution Deployement" the ```bonita.war``` "with_execution_engine_without_client" and modifiy it as follows:
+
+- Add this filter to ```web.xml``` :    
 	 
                    <filter>    
                         <filter-name>Web Authentication Filter</filter-name>
@@ -18,41 +20,42 @@ We are going to explain the steps of integration in this document.
                   </filter-mapping>
 				  
 				  
-	 - ADD the "bonita-extension-compnent-api-filter-3.5.5-SNAPSHOT.jar" in "/WEB-INF/lib" of bonita.war.
+- ADD the ```bonita-extension-compnent-api-filter-3.5.5-SNAPSHOT.jar``` in ```/WEB-INF/lib``` 
 
-- If you want the Bonita console look and feel to fit with Platform, you must overwrite somes files in bonita.war:
+## Override the Bonita XP Look and Feel
+If you want the Bonita console look and feel to fit with Platform, you must overwrite somes files in bonita.war:
 
-   - Unzip the jar "bonita-extension-resources-3.5.5-SNAPSHOT.jar" in {BONITA-RESOURCES} folder
-   - Move "{BONITA-RESOURCES}/WEB-INF/classes/html/bonita_default_confirm.html" to "{bonita.war}/WEB-INF/classes/html/bonita_default_confirm.html"
-   - Move "{BONITA-RESOURCES}/WEB-INF/classes/org/bonitasoft/console/public/admin.html" to "{bonita.war}/WEB-INF/classes/org/bonitasoft/console/public/admin.html"
-  - Move "{BONITA-RESOURCES}/WEB-INF/classes/org/bonitasoft/console/public/BonitaConsole.html" to "{bonita.war}/WEB-INF/classes/org/bonitasoft/console/public/BonitaConsole.html"
-  - Move "{BONITA-RESOURCES}/WEB-INF/classes/org/bonitasoft/console/public/css/bonita_forms.css" to "{bonita.war}/WEB-INF/classes/org/bonitasoft/console/public/css/bonita_forms.css"
-  - Move "{BONITA-RESOURCES}/WEB-INF/classes/org/bonitasoft/console/public/css/BonitaConsole.css" to "{bonita.war}/WEB-INF/classes/org/bonitasoft/console/public/css/BonitaConsole.css"
-  - Move "{BONITA-RESOURCES}/WEB-INF/classes/org/bonitasoft/console/public/css/BonitaConsoleExt.css" to "{bonita.war}/WEB-INF/classes/org/bonitasoft/console/public/css/BonitaConsoleExt.css"
-  - Move "{BONITA-RESOURCES}/console/gwt/chrome/chrome.css" to "{bonita.war}/console/gwt/chrome/chrome.css"
-  - Move "{BONITA-RESOURCES}/console/BonitaConsole.html" to "{bonita.war}/console/BonitaConsole.html"
-  - Move "{BONITA-RESOURCES}/console/admin.html" to "{bonita.war}/console/admin.html"
-  - Move "{BONITA-RESOURCES}/console/css/bonita_form_application_default.css" to "{bonita.war}//console/css/bonita_form_application_default.css"
-   - Move "{BONITA-RESOURCES}/console/css/bonita_form_page_default.css" to "{bonita.war}/console/css/bonita_form_page_default.css"
-  - Move "{BONITA-RESOURCES}/console/css/bonita_forms.css" to "{bonita.war}/console/css/bonita_forms.css"
-  - Move "{BONITA-RESOURCES}/console/css/BonitaConsole.css" to "{bonita.war}/console/css/BonitaConsole.css"
-  - Move "{BONITA-RESOURCES}/console/css/BonitaConsoleExt.css" to "{bonita.war}/console/css/BonitaConsoleExt.css"
-   - Move "{BONITA-RESOURCES}/console/css/logon.css" to "{bonita.war}/console/css/logon.css"
+   - Unzip the jar ```bonita-extension-resources-3.5.5-SNAPSHOT.jar``` in ```{BONITA-RESOURCES}``` folder
+   - Move ```{BONITA-RESOURCES}/WEB-INF/classes/html/bonita_default_confirm.html``` to ```{bonita.war}/WEB-INF/classes/html/bonita_default_confirm.html```
+   - Move ```{BONITA-RESOURCES}/WEB-INF/classes/org/bonitasoft/console/public/admin.html``` to ```{bonita.war}/WEB-INF/classes/org/bonitasoft/console/public/admin.html```
+  - Move ```{BONITA-RESOURCES}/WEB-INF/classes/org/bonitasoft/console/public/BonitaConsole.html``` to ```{bonita.war}/WEB-INF/classes/org/bonitasoft/console/public/BonitaConsole.html```
+  - Move ```{BONITA-RESOURCES}/WEB-INF/classes/org/bonitasoft/console/public/css/bonita_forms.css``` to ```{bonita.war}/WEB-INF/classes/org/bonitasoft/console/public/css/bonita_forms.css```
+  - Move ```{BONITA-RESOURCES}/WEB-INF/classes/org/bonitasoft/console/public/css/BonitaConsole.css``` to ```{bonita.war}/WEB-INF/classes/org/bonitasoft/console/public/css/BonitaConsole.css```
+  - Move ```{BONITA-RESOURCES}/WEB-INF/classes/org/bonitasoft/console/public/css/BonitaConsoleExt.css``` to ```{bonita.war}/WEB-INF/classes/org/bonitasoft/console/public/css/BonitaConsoleExt.css```
+  - Move ```{BONITA-RESOURCES}/console/gwt/chrome/chrome.css``` to ```{bonita.war}/console/gwt/chrome/chrome.css```
+  - Move ```{BONITA-RESOURCES}/console/BonitaConsole.html``` to ```{bonita.war}/console/BonitaConsole.html```
+  - Move ```{BONITA-RESOURCES}/console/admin.html``` to ```{bonita.war}/console/admin.html```
+  - Move ```{BONITA-RESOURCES}/console/css/bonita_form_application_default.css``` to ```{bonita.war}//console/css/bonita_form_application_default.css```
+   - Move ```{BONITA-RESOURCES}/console/css/bonita_form_page_default.css``` to ```{bonita.war}/console/css/bonita_form_page_default.css```
+  - Move ```{BONITA-RESOURCES}/console/css/bonita_forms.css``` to ```{bonita.war}/console/css/bonita_forms.css```
+  - Move ```{BONITA-RESOURCES}/console/css/BonitaConsole.css``` to ```{bonita.war}/console/css/BonitaConsole.css```
+  - Move ```{BONITA-RESOURCES}/console/css/BonitaConsoleExt.css``` to ```{bonita.war}/console/css/BonitaConsoleExt.css```
+   - Move ```{BONITA-RESOURCES}/console/css/logon.css``` to ```{bonita.war}/console/css/logon.css```
 
    
-- After modification, add bonita.war into  "{PLF_HOME}/webapp"
+- After modification, add bonita.war into  ```{PLF_HOME}/webapp```
 	 
 	 
 # Changes in bonita-server-rest.war
-- ADD the jar "bonita-server-auth-5.7.2.jar" in "/WEB-INF/lib" of bonita-server-rest.war.
-- After modification, add bonita-server-rest.war into  "{PLF_HOME}/webapp".
+- ADD the jar ```bonita-server-auth-5.7.2.jar``` in ```/WEB-INF/lib``` of ```bonita-server-rest.war```.
+- After modification, add ```bonita-server-rest.war``` into  "{PLF_HOME}/webapp".
 
 
 
 # Changes in eXo configuration files
 
 
-- {PLF_HOME}/conf/context.xml :
+- Edit ```{PLF_HOME}/conf/context.xml``` :
 
 Add the datasource configuration of bonita
    
@@ -76,10 +79,8 @@ Add the datasource configuration of bonita
               removeAbandoned="true" 
               logAbandoned="true" 
               username="bonita" 
-              password="bpm"
-              
-              driverClassName="org.h2.Driver" 
-              url="jdbc:h2:file:${BONITA_HOME}/server/default/work/databases/bonita_journal.db;FILE_LOCK=NO;MVCC=TRUE;DB_CLOSE_ON_EXIT=TRUE"/>
+              password="bpm"              
+              driverClassName="org.h2.Driver"               url="jdbc:h2:file:${BONITA_HOME}/server/default/work/databases/bonita_journal.db;FILE_LOCK=NO;MVCC=TRUE;DB_CLOSE_ON_EXIT=TRUE"/>
    
       
       <Resource name="bonita/default/history"  
@@ -101,16 +102,10 @@ Add the datasource configuration of bonita
               logAbandoned="true" 
               username="bonita" 
               password="bpm"
-              driverClassName="org.h2.Driver" 
-              url="jdbc:h2:file:${BONITA_HOME}/server/default/work/databases/bonita_history.db;FILE_LOCK=NO;MVCC=TRUE;DB_CLOSE_ON_EXIT=TRUE"/>
+              driverClassName="org.h2.Driver"               url="jdbc:h2:file:${BONITA_HOME}/server/default/work/databases/bonita_history.db;FILE_LOCK=NO;MVCC=TRUE;DB_CLOSE_ON_EXIT=TRUE"/>
 
 
-
-
-
-
-
-- {PLF_HOME}/conf/jaas.xml
+- ```{PLF_HOME}/conf/jaas.xml```
 
 Add the authentication's configuration of bonita  
 
@@ -140,9 +135,9 @@ Add the authentication's configuration of bonita
 				};
 
 
-- {PLF_HOME}/bin/setenv.bat
+- ```{PLF_HOME}/bin/setenv.bat``` (or setenv.sh)
 
-Replace the configuration of the old setenv.bat by
+Replace the configuration of the old ```setenv.bat``` by
 
 
 				@REM
@@ -198,11 +193,11 @@ Replace the configuration of the old setenv.bat by
 
 # Add Bonita Folder
 
-Unzip "bonita-extension-resources-3.5.5-SNAPSHOT.jar" and move the "bonita/" folder wich contains the bonita database configuration under "/ressources/" to  "/{PLF_HOME}"
+Unzip ```bonita-extension-resources-3.5.5-SNAPSHOT.jar``` and move the ```bonita/``` folder wich contains the bonita database configuration under ```/ressources/``` to  ```/{PLF_HOME}```
 
 
 # Add h2 jar
-Move "h2-1.2.139.jar" i under "/BOS-5.7.2-Tomcat-6.0.33/lib/bonita" to "/{PLF_HOME}/lib"
+Move ```h2-1.2.139.jar``` under ```/BOS-5.7.2-Tomcat-6.0.33/lib/bonita``` to ```/{PLF_HOME}/lib```
 
 
 
