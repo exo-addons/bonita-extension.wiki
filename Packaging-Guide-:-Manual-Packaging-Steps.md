@@ -1,12 +1,15 @@
 This extension is created to make easier the integration of Bonita within eXo Platform.
 We are going to explain the steps of integration in this document.
 
+1. Download [eXo Platform 3.5.5](http://www.exoplatform.com/exo-platform-3.5-trial/eXo-Platform-3.5.zip) and unzip it to ```{PLF_HOME}```.
+2. Download [Bonita Open Solution Deployement (BOS-5.7.2-deploy.zip)](http://www.bonitasoft.com/products/BPM_downloads/all) and unzip it to ```BOS-5.7.2-deploy```
+
 ## Changes in bonita.war
 
 
 ### Add the authentication filter
 
-From ```BOS-5.7.2-deploy``` choose the ```bonita.war``` "with_execution_engine_without_client" and modifiy it as follows:
+From ```BOS-5.7.2-deploy/``` choose the ```bonita.war``` "with_execution_engine_without_client" and modifiy it as follows:
 
 - Add this filter to ```web.xml``` :    
 
