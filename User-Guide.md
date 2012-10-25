@@ -58,9 +58,7 @@ approval workflow.
 
 The diagram below describes the workflow:
 
-!images/worddavdd70579910f557029ad9b97c9e2cf5f9.png|height=263,width=624!
-
-*Figure 1: Publication Process*
+![Publication Process](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddavdd70579910f557029ad9b97c9e2cf5f9.png)
 
 * Validation: Verification of document: the state of the document passes from "draft" to "pending".
 
@@ -82,9 +80,7 @@ Consider a scenario where a user named "admin" creat a document and wants to pub
 
 Beside the content, you see the publication summary panel:
 
-!images/worddav3126353dfd10856a7642ab3179ecd4d8.png|height=126,width=322!
-
-*Figure 2 :Draft State*
+![Draft State](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddav3126353dfd10856a7642ab3179ecd4d8.png)
 
  1. The state of the document: Currently draft.
 
@@ -94,21 +90,15 @@ Beside the content, you see the publication summary panel:
 
 After clicking on "Request approval", the button disappears and a message displays to inform the creator that his Approval request sent and the state of the Document change from "Draft" to "Pending" which means that the document is now submitted for approval to the auditors:
 
-!images/worddavcab6da88f930280e312d4d845b33071e.png|height=113,width=329!
-
-*Figure 3: Information Message*
+![Information Message](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddavcab6da88f930280e312d4d845b33071e.png)
 
 * The auditor "james" received a verification task of the document  in his "My Todos" in the Homepage:
 
-!images/worddavee8d6d7840af873cbc1fc2ebcb9e2f8a.png|height=119,width=251!
-
-*Figure 4: James 's "TodoList"*
+![James 's "TodoList"](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddavee8d6d7840af873cbc1fc2ebcb9e2f8a.png)
 
 He clicks on "1 |Validation : "test" " and is redirected to the step "Verification" of "Publication Process":
 
-!images/worddavc6022c4abacd874fa4fe86e58d1b8402.png|height=347,width=624!
-
-*Figure 5: Verification's Step*
+![Verification's Step](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddavc6022c4abacd874fa4fe86e58d1b8402.png)
 
 This screen is composed of:
 
@@ -125,37 +115,28 @@ This screen is composed of:
 
 After clicking on button "Approve", the worflow action is finished and a link to return the "Home Page" is shown:
 
-!images/worddav83d78d1191c61ca1ceaebe90624f4d7f.png|height=122,width=623!
+![Confirmation Page](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddav83d78d1191c61ca1ceaebe90624f4d7f.png)
+
 
 * A task will be added in the "My Todos" of the publisher "Mary" :
 
-!images/worddave03b880cc7bfed7ace1a4ea4bde37cbc.png|height=111,width=260!
-
-*Figure 6: Mary's "TodoList"*
+![Mary's "TodoList"](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddave03b880cc7bfed7ace1a4ea4bde37cbc.png)
 
 The state of the document is  changed to "Approved" and the comment of "James" appears in the Publication's tab when clicking on "Comment".
 
-!images/worddav4135d6de7c658877fa89aa6347e7b93b.png|height=133,width=333!
-
-*Figure 7: Publication Tab*
-
+![Publication Tab](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddav4135d6de7c658877fa89aa6347e7b93b.png)
 
 When he clicks on the task, he is redirected to "Final validation before publication" step he founds the form to field and the Document's view:
 
-!images/worddavbbc7b137e18ba5dba8af51284cc15b0c.png|height=381,width=623!
-
-*Figure 8: Validation's step*
+![Validation's step](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddavbbc7b137e18ba5dba8af51284cc15b0c.png)
 
 If the publisher is not satisfied, he can click on "refuse" and indicate the motivation of his refusal.
-!images/worddava0f1d682cf89869c0fe3317c49a64dd7.png|height=130,width=474!
 
-*Figure 9: Last Comments exchanged*
+![Last Comments exchanged](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddava0f1d682cf89869c0fe3317c49a64dd7.png)
 
 So, the document state back to "Pending" and the comment of "Mary" was added in "Publication tab ":
 
-!images/worddav9f7ba4b4cc6a87f1d997cf3232c31196.png|height=134,width=328!
-
-*Figure 10:Publication tab*
+![Publication tab](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddav9f7ba4b4cc6a87f1d997cf3232c31196.png)
 
 Finally, when the publisher agrees to publish the document (he clicks on "Publish"):
 
@@ -164,21 +145,15 @@ The document is published in WCM. At any time, the state of a document can be vi
 - Click on "Manage Publication" in  the actions bar.
 The Manage Publications form appears:
 
-!images/worddav0d7f55e99680add4f24bb186af278d55.png|height=449,width=624!
-
-*Figure 11: Published State*
+![Published State](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddav0d7f55e99680add4f24bb186af278d55.png)
 
 Additionnaly, an entry is added in Mary's activity stream. The activity contains a link to the document:
 
-!images/worddava2906000e3b1c18543770aa7f704a4c1.png|height=69,width=594!
-
-*Figure 12: Mary's Activity Stream*
+![Mary's Activity Stream](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddava2906000e3b1c18543770aa7f704a4c1.png)
 
 An e-mail is sent to the creator of document (Initiator) to inform him that his document is valid, this e-mail contains an overview of comments exchanged between auditor and publisher and a link to the document:
 
-!images/worddav2442229b29721d10d3236888b2ae3ad7.png|height=212,width=600!
-
-*Figure 13 : e-mail validation*
+![e-mail validation](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddav2442229b29721d10d3236888b2ae3ad7.png)
 
 # Leave Application Process
 
@@ -191,9 +166,7 @@ This sample, shows that, not only content-publication workflows can be integrate
 
 The diagram below illustrates the different steps of this process.
 
-!images/worddav659a686e755a232598ac4bb3eeefda90.png|height=374,width=622!
-
-*Figure 14:Leave Application Process*
+![Leave Application Process](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddav659a686e755a232598ac4bb3eeefda90.png)
 
 The steps of the process involve:
 
@@ -214,45 +187,30 @@ Consider a scenario where "james" wants to take a leave. His manager is "admin" 
 
 * James clicks on the "Leave Application" found in "Process List" in the homepage.
 
-!images/worddav6247ccb3c95b06a7c456f0cd1382b4ff.png|height=206,width=257!
-
-*Figure 15:Process List*
+![Process List](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddav6247ccb3c95b06a7c456f0cd1382b4ff.png)
 
 * He is redirected to the form.
 
-!images/worddav4441af7c6d709611b6924c951ddfff51.png|height=309,width=625!
-
-*Figure 16:Leave Application Submission*
+![Leave Application Submission](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddav4441af7c6d709611b6924c951ddfff51.png)
 
 * He clicks "Submit", a new activity is added to the applicant's activity stream "james".
 
-!images/worddavfbb374e2377bbc8f114d5091774b0d1c.png|height=310,width=624!
-
-*Figure 17:James's Activity Stream*
+![James's Activity Stream](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddavfbb374e2377bbc8f114d5091774b0d1c.png)
 
 * A new  workflow task appears in the "TodoList" of manager "admin".
 
-!images/worddav6380f560c9e11438b8de20f27d65e284.png|height=237,width=623!
-
-*Figure 18:Admin 's TodoList*
+![Admin 's TodoList](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddav6380f560c9e11438b8de20f27d65e284.png)
 
 * When clicking on the task in the TODOList, he is redirected to the Manager Approval's form :
 
-!images/worddav19cbaf4d0ad3e3c722d1ac05202b5f1d.png|height=229,width=626!
+![Manager's Approval Form](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddav19cbaf4d0ad3e3c722d1ac05202b5f1d.png)
 
-*Figure 19:Manager's Approval Form*
 
 * He fills the form, giving his decision, and submits the form.
 * In case the decision is favorable, a new task appears for the administrator "john ".
 
-!images/worddava27665761f0097e5066d01e0c546a5e7.png|height=274,width=623!
+![John's Activity Stream](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddava27665761f0097e5066d01e0c546a5e7.png)
 
-*Figure 20: John's Activity Stream*
-
-
-!images/worddav96a4acd1e5759f32487e91fa4d0bb809.png|height=203,width=625!
-
-*Figure 21:Administrator's Approval step*
-
+![Administrator's Approval step](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddav96a4acd1e5759f32487e91fa4d0bb809.png)
 
 * Once the decision is submitted, we can see the activities of each stakeholder.
