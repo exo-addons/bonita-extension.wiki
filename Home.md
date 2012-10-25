@@ -1,12 +1,12 @@
-
-This extension for eXo Platform integrates Bonita BPM engine and features :
-* A Process List gadget that lists available business processes
-* A Workflow Tasks gadget that lists tasks to take in the current process instances
-* A Publication Process integrated with eXo Publication and the Activity Stream
-* A UI extension for the eXo Content Explorer to display the publication status and comments
-* A sample Leave Application process
-* Access to workflow forms
-* Access to the Bonita Administration console
+Welcome to the bonita extension for eXo Platform.
+By installing it on Platform you'll get :
+* A _Process List_ gadget that lists available business processes
+* A sample _Leave Application_ process
+* A _Publication_ Process integrated with eXo Publication and the Activity Stream
+* A UI extension for the eXo _Content Explorer_ to display the publication status and comments
+* A _Workflow Tasks_ gadget that lists tasks to take in the current process instances
+* Access to Bonita Forms to perform workflow tasks
+* Access to the _Bonita Administration Console_ from the eXo admin menu
 
 
 Build Instructions
