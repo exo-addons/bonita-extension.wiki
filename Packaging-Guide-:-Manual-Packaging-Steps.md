@@ -20,7 +20,27 @@ We are going to explain the steps of integration in this document.
 				  
 				  
 	 - ADD the "bonita-extension-compnent-api-filter-3.5.5-SNAPSHOT.jar" in "/WEB-INF/lib" of bonita.war.
-	 
+
+- To improve the BonitaXP UI and to be similar as PLF UI,Must overwrite somes files in bonita.war:
+
+   - Unzip the jar "bonita-extension-resources-3.5.5-SNAPSHOT.jar" in {BONITA-RESOURCES} folder
+   - Move "{BONITA-RESOURCES}/WEB-INF/classes/html/bonita_default_confirm.html" to "{bonita.war}/WEB-INF/classes/html/bonita_default_confirm.html"
+   - Move "{BONITA-RESOURCES}/WEB-INF/classes/org/bonitasoft/console/public/admin.html" to "{bonita.war}/WEB-INF/classes/org/bonitasoft/console/public/admin.html"
+  - Move "{BONITA-RESOURCES}/WEB-INF/classes/org/bonitasoft/console/public/BonitaConsole.html" to "{bonita.war}/WEB-INF/classes/org/bonitasoft/console/public/BonitaConsole.html"
+  - Move "{BONITA-RESOURCES}/WEB-INF/classes/org/bonitasoft/console/public/css/bonita_forms.css" to "{bonita.war}/WEB-INF/classes/org/bonitasoft/console/public/css/bonita_forms.css"
+  - Move "{BONITA-RESOURCES}/WEB-INF/classes/org/bonitasoft/console/public/css/BonitaConsole.css" to "{bonita.war}/WEB-INF/classes/org/bonitasoft/console/public/css/BonitaConsole.css"
+  - Move "{BONITA-RESOURCES}/WEB-INF/classes/org/bonitasoft/console/public/css/BonitaConsoleExt.css" to "{bonita.war}/WEB-INF/classes/org/bonitasoft/console/public/css/BonitaConsoleExt.css"
+  - Move "{BONITA-RESOURCES}/console/gwt/chrome/chrome.css" to "{bonita.war}/console/gwt/chrome/chrome.css"
+  - Move "{BONITA-RESOURCES}/console/BonitaConsole.html" to "{bonita.war}/console/BonitaConsole.html"
+  - Move "{BONITA-RESOURCES}/console/admin.html" to "{bonita.war}/console/admin.html"
+  - Move "{BONITA-RESOURCES}/console/css/bonita_form_application_default.css" to "{bonita.war}//console/css/bonita_form_application_default.css"
+   - Move "{BONITA-RESOURCES}/console/css/bonita_form_page_default.css" to "{bonita.war}/console/css/bonita_form_page_default.css"
+  - Move "{BONITA-RESOURCES}/console/css/bonita_forms.css" to "{bonita.war}/console/css/bonita_forms.css"
+  - Move "{BONITA-RESOURCES}/console/css/BonitaConsole.css" to "{bonita.war}/console/css/BonitaConsole.css"
+  - Move "{BONITA-RESOURCES}/console/css/BonitaConsoleExt.css" to "{bonita.war}/console/css/BonitaConsoleExt.css"
+   - Move "{BONITA-RESOURCES}/console/css/logon.css" to "{bonita.war}/console/css/logon.css"
+
+   
 - After modification, Add bonita.war into  "{PLF_HOME}/webapp"
 	 
 	 
@@ -182,7 +202,7 @@ Remplace the configuration of the old setenv.bat by
 
 4) Step 4 : Add Bonita Folder
 ------------- 
-Unzip "bonita-extension-resources-3.5.5-SNAPSHOT.jar" and Move the folder "bonita" wich contains the bonita database configuration under {"PROJECT_HOME}/ressources/" to  "/{PLF_HOME}"
+Unzip "bonita-extension-resources-3.5.5-SNAPSHOT.jar" and Move the folder "bonita" wich contains the bonita database configuration under "/ressources/" to  "/{PLF_HOME}"
 
 
 5) Step 5 : Add h2 jar
