@@ -20,8 +20,8 @@ BPM_HTTP_PORT=8080
 # How to configure the database 
 
 The tomcat bundle comes with embedded databases configured for Bonita and Platform. You should not rely on these databases for a production environment, but change for a production database such as MySQl or Oracle. Bonita and Platform have different means of configuring their respective databases. 
-h2.{anchor:_Toc297897632}Used database 
-This bundle work on two databases: 
+
+This bundle works on two databases: 
 * HSQL, for Platform. 
 * H2, for Bonita. 
 
