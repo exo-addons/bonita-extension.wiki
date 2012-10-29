@@ -159,4 +159,4 @@ If you want the Bonita console look and feel to fit with Platform, you must over
 
 Going Further
 =============
-Continue with [Install Guide](InstallGuide) then finish with the [User Guide](UserGuide).
+Continue with [Install Guide](InstallGuide) then finish with the [User Guide](User-Guide).
