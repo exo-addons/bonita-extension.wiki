@@ -54,7 +54,7 @@ If you want the Bonita console look and feel to fit with Platform, you must over
 	 
 	 
 ## Changes in bonita-server-rest.war
-- ADD the jar ```bonita-server-auth-5.7.2.jar``` in ```/WEB-INF/lib``` of ```bonita-server-rest.war```.
+- ADD the jar ```bonita-server-auth-5.7.2.jar``` in ```/WEB-INF/lib``` of ```bonita-server-rest.war```, in ```./BOS-5.7.2-deploy/bonita_execution_engine/interfaces/REST/with_engine```.
 - After modification, add ```bonita-server-rest.war``` into  ```{PLF_HOME}/webapp```.
 
 ## Changes in eXo Platform
