@@ -11,7 +11,7 @@ This document will guide you through the steps of packaging the bonita extension
 
 ### Add the authentication filter
 
-From ```BOS-5.7.2-deploy/``` choose the ```bonita.war``` "with_execution_engine_without_client" and modifiy it as follows:
+From ```BOS-5.7.2-deploy/``` choose the ```bonita.war``` "with_execution_engine_without_client" in bonita_user_experience folder and modifiy it as follows:
 
 - Add this filter to ```web.xml``` :    
 
