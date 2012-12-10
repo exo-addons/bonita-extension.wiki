@@ -31,7 +31,7 @@ From ```BOS-5.7.2-deploy/``` choose the ```bonita.war``` "with_execution_engine_
 ### Override the Bonita XP Look and Feel
 If you want the Bonita console look and feel to fit with Platform, you must overwrite somes files in bonita.war:
 
-   - Unzip the jar ```bonita-extension-resources-3.5.5-SNAPSHOT.jar``` in ```BONITA-RESOURCES``` folder, then copy files over an exploded ```bonita.war```:
+   - Unzip the jar ```bonita-extension-resources-1.0.0-SNAPSHOT.jar``` in ```BONITA-RESOURCES``` folder, then copy files over an exploded ```bonita.war```:
 
 ```cp BONITA-RESOURCES/WEB-INF/classes/html/bonita_default_confirm.html bonita.war/WEB-INF/classes/html/bonita_default_confirm.html
     cp BONITA-RESOURCES/WEB-INF/classes/org/bonitasoft/console/public/admin.html bonita.war/WEB-INF/classes/org/bonitasoft/console/public/admin.html
@@ -151,7 +151,7 @@ If you want the Bonita console look and feel to fit with Platform, you must over
     set CATALINA_OPTS=%CATALINA_OPTS% %BONITA_HOME% %REST% %BPM_OPTS%
 ```
 
-- Unzip ```bonita-extension-resources-3.5.5-SNAPSHOT.jar``` and move the ```bonita/``` folder wich contains the bonita database configuration under ```/ressources/``` to  ```/{PLF_HOME}```
+- Unzip ```bonita-extension-resources-1.0.0-SNAPSHOT.jar``` and move the ```bonita/``` folder wich contains the bonita database configuration under ```/ressources/``` to  ```/{PLF_HOME}```
 
 - Move ```h2-1.2.139.jar``` under ```/BOS-5.7.2-Tomcat-6.0.33/lib/bonita``` to ```/{PLF_HOME}/lib```
 
