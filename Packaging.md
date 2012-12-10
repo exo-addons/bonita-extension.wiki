@@ -26,7 +26,7 @@ From ```BOS-5.7.2-deploy/``` choose the ```bonita.war``` "with_execution_engine_
 </filter-mapping>				  
 ```
 				  
-- Add the ```bonita-extension-compnent-api-filter-3.5.5-SNAPSHOT.jar``` in ```/WEB-INF/lib``` 
+- Add the ```bonita-extension-compnent-api-filter-1.0.0-SNAPSHOT.jar``` in ```/WEB-INF/lib``` 
 
 ### Override the Bonita XP Look and Feel
 If you want the Bonita console look and feel to fit with Platform, you must overwrite somes files in bonita.war:
