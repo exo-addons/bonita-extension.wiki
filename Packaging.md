@@ -107,7 +107,7 @@ If you want the Bonita console look and feel to fit with Platform, you must over
                   url="jdbc:h2:file:${BONITA_HOME}/server/default/work/databases/bonita_history.db;FILE_LOCK=NO;MVCC=TRUE;DB_CLOSE_ON_EXIT=TRUE"/>
 ```
 
-- Add bonita's authentication configuration in ```{PLF_HOME}/conf/jaas.xml```
+- Add bonita's authentication configuration in ```{PLF_HOME}/conf/jaas.conf```
 
 
 			      /**
