@@ -151,10 +151,18 @@ If you want the Bonita console look and feel to fit with Platform, you must over
     set CATALINA_OPTS=%CATALINA_OPTS% %BONITA_HOME% %REST% %BPM_OPTS%
 ```
 
-- Unzip ```bonita-extension-resources-1.0.0-SNAPSHOT.jar``` and move the ```bonita/``` folder wich contains the bonita database configuration under ```/ressources/``` to  ```/{PLF_HOME}```
+- Unzip ```bonita-extension-resources-1.0.0-SNAPSHOT.jar``` and move the ```bonita/``` folder wich contains the bonita database configuration to  ```/{PLF_HOME}```
 
-- Move ```h2-1.2.139.jar``` under ```/BOS-5.7.2-Tomcat-6.0.33/lib/bonita``` to ```/{PLF_HOME}/lib```
+- Move ```h2-1.2.139.jar``` under ```/BOS-5.7.2-Tomcat-6.0.33/lib/bonita``` to ```/{PLF_HOME}/lib```. This jar can be founded in ./BOS-5.7.2-Tomcat-6.0.33/lib
 
+- Add builded jar in ```{PLF_HOME}/lib``` :
+   - bonita-extension-component-config-1.0.0-SNAPSHOT.jar
+   - bonita-extension-component-api-services-1.0.0-SNAPSHOT.jar
+   - bonita-extension-component-api-uiextension-1.0.0-SNAPSHOT.jar
+
+- Add builded war in ```{PLF_HOME}/webapps``` :
+   - bonita-extension.war
+   - bonita-portlet.war
 
 
 Going Further
