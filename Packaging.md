@@ -164,6 +164,8 @@ If you want the Bonita console look and feel to fit with Platform, you must over
    - bonita-extension.war
    - bonita-portlet.war
 
+- Delete jars  "exo-ecms-ext-workflow-bp-jbpm-*.jar" from ```{PLF_HOME}/lib``` :
+   
 
 Going Further
 =============
