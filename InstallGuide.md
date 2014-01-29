@@ -1,59 +1,119 @@
-# Quick Start 
-Unzip the Platform for Bonita tomcat bundle, and execute the "start_eXo" script found at root. Use "start_eXo.bat" for Windows and "start_eXo.sh" for Linux or Mac OS/. 
-## Configure Bonita server hostname 
-eXo must know where the Bonita server is located to interact via the REST api. This is controlled by two system variables set in "gatein.sh" (gatein.bat) script. By default, Platform for Bonita will use the embedded engine on localhost. For a simple local evaluation you should not need to change it. But if you want to install it on a public server, you may need to adjust the variables: 
+# Build
+## Get Bonita Community : 
+http://www.bonitasoft.com/products/download-bpm-software-and-documentation : download the version bundled with tomcat.
+I used 6.2.1 Unzip it on your disk. This will be the dependency source folder for bonita : $BONITA_DEPENDENCY_FOLDER. 
 
-gatein.bat 
+## Get eXoPlatform : 
+you can find it on community platform : http://community.exoplatform.com/portal/intranet/
+Unzip it on your disk. This will be the dependency source folder : $EXO_DEPENDENCY_FOLDER
 
-``
-set BPM_HOSTNAME=localhost 
-set BPM_HTTP_PORT=8080 
-``
+## Build :
+In packaging/pom.xml, set properties exo.folder.name and bonita.folder.name with value above :
+	
+	<properties>
+		<exo.folder.name>/home/romain/exo/exo-dependencies/platform-4.0.4</exo.folder.name>
+		<bonita.folder.name>/home/romain/exo/exo-dependencies/BonitaBPMCommunity-6.2.1-Tomcat-6.0.37</bonita.folder.name>
+	</properties>
 
-gatein.sh 
 
-``
-BPM_HOSTNAME=localhost 
-BPM_HTTP_PORT=8080 
-``
+Go at root folder of the extension, and type
 
-# How to configure the database 
+	mvn clean install
+	
+When finished, go in packaging/target/, you have 3 zip : 
+- bonita-server.zip (preconfigured bonita server)
+- eXo-Platform-bonita-extension.zip (preconfigured eXo server, with extension already deployed)
+- bonita-extension.zip (extension, to deploy in a fresh eXoPlatform bundle)
 
-The tomcat bundle comes with embedded databases configured for Bonita and Platform. You should not rely on these databases for a production environment, but change for a production database such as MySQl or Oracle. Bonita and Platform have different means of configuring their respective databases. 
 
-This bundle works on two databases: 
-* HSQL, for Platform. 
-* H2, for Bonita. 
+# Install
+## Install Bonita
+Unzip bonita-server.zip in $BONITA_HOME
+Launch $BONITA_HOME/bin/catalina.sh run
+When server is started, go on http://localhost:9090/bonita
 
-## eXo Platform database 
-To change the database used by Platform, please refer to the Platform administrator guide: [Data Base Configuration](http://docs.exoplatform.org/PLF35/index.jsp?topic=/org.exoplatform.doc.35/bk02ch03s02.html).
-## Bonita database 
-In the Platform for Bonita tomcat bundle, bonita database configuration can be found under "tomcat/bonita/server/default/conf" in "bonita-history.properties" and "bonita-journal.properties". These files contain some sample configurations for supported databases (MYSQL, POSTGRESQL, ORACLE).  
+We first have to create the system user. System user is the user which eXo will use to get process and tasks. He is defined in $EXO_HOME/gatein/conf/configuration.properties :
+	
+	org.exoplatform.bonita.systemuser=john
+	org.exoplatform.bonita.systempassword=!p@ssw0rd!
 
-For details, please refer to Bonita install guides: [http://www.bonitasoft.org/wiki/doku.php?id=installation_guides](http://www.bonitasoft.org/wiki/doku.php?id=installation_guides)
-# Deploying a Process 
+For first connection on Bonita, use technical user install/install  
+Then create a new user : john with password : !p@ssw0rd!  
+Go in tab "Configuration" -> "Profiles", and add John in profiles "Administrators" and "Users".  
+Logout  
+Login with john.  
+We will define default group and membership for Bonita.   
+With bonita, it is possible to synchronize these information from an existing LDAP.  
 
-Platform for Bonita let's you install any Bonita process via the "Bonita UXP" page embedded in the portal. To install a new process, follow these instructions: 
-* Access to the portal, http://localhost:8080/portal/intranet 
-* Login with "root/gtn" user or "admin/bpm" 
-* Go to the page "BPM" 
-![Acces To Bonita XP Menu](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddavd9e288ae0def9795ffe11124d2dc0c6a.png)
-* You will find a link "Administration" at the top right of the page to allow you to administrate the bonita engine. Click on this link. 
+Switch to "Administrator" view. Add a new group, named "consulting". Add a new role named "member". This correspond to properties 
 
-![UXP HomePage](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddav9ecb05506b017447b43b2016b50f54be.png)
+	org.exoplatform.bonita.default.group=consulting
+	org.exoplatform.bonita.default.role=member
+	
+in $EXO_HOME/gatein/conf/configuration.properties
 
-![Administration view](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddavc31004453ce8dcaa4e8662dd781309eb.png)
+Go in "Configuration" -> "Profiles", and select profile User. Edit it by adding a "Group Mapping" on group "consulting". With this, all users of consulting group will have profile "user" in bonita.
 
-* Click on "install" buttom to have a popup that will allow us to select the "bar" file to be installed on the engine. On this case, we will installe the "leave application" process. See the screen. 
+Go to "Apps Management" -> "Apps", and Install a new Apps. Select bar file in bonita-sample folder. Assign it ot group "consulting" -> all users in consulting group will be able to start this workflow.
+Enable the workflow.
 
-![Install Process](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddav19fa6b6976491930a7e179c3ae24ca6c.png)
-* As shown below, the process appears in the list, indicating the install has been done successfully. 
-![View Installed Process](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddav6fa51b590c84fd1d72684c8dc9e34d0d.png)
+## Install eXo :
+Here, you can choose to deploy bonita extension in a fresh eXo server, or directly use the builded one.
 
-* Return to the intranet homepage: 
+### Deploy extension :
+Copy bonita-extension.zip in $EXO_HOME/extensions
+Then, in $EXO_HOME, type command 
 
-![Intranet HomePage](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddav43da5db2354f2b690330f86d6fc3166a.png)
-* To start this process, click on the appropriate link showed on the gadget "process list". 
+	extensions.sh -i bonita
+	
+Result is :
 
-![Leave Application Start Page](https://github.com/exo-addons/bonita-extension/raw/master/ressources/src/main/resources/images/worddav086d1c11bc68c99abfecbc7fe17ca558.png)
+	 # ===============================
+	 # eXo Platform Extensions Manager
+	 # ===============================
 
+	Installing bonita extension ...
+	     [copy] Copying 7 files to /home/romain/exo/exo-working/eXoPlatform-4.0.4/lib
+	     [copy] Copying /home/romain/exo/exo-working/eXoPlatform-4.0.4/extensions/bonita/lib/bonita-client-6.2.1.jar to /home/romain/exo/exo-working/eXoPlatform-4.0.4/lib/bonita-client-6.2.1.jar
+	     [copy] Copying /home/romain/exo/exo-working/eXoPlatform-4.0.4/extensions/bonita/lib/bonita-common-6.2.1.jar to /home/romain/exo/exo-working/eXoPlatform-4.0.4/lib/bonita-common-6.2.1.jar
+	     [copy] Copying /home/romain/exo/exo-working/eXoPlatform-4.0.4/extensions/bonita/lib/bonita-extension-config-2.0.0-SNAPSHOT.jar to /home/romain/exo/exo-working/eXoPlatform-4.0.4/lib/bonita-extension-config-2.0.0-SNAPSHOT.jar
+	     [copy] Copying /home/romain/exo/exo-working/eXoPlatform-4.0.4/extensions/bonita/lib/bonita-extension-services-2.0.0-SNAPSHOT.jar to /home/romain/exo/exo-working/eXoPlatform-4.0.4/lib/bonita-extension-services-2.0.0-SNAPSHOT.jar
+	     [copy] Copying /home/romain/exo/exo-working/eXoPlatform-4.0.4/extensions/bonita/lib/httpclient-4.2.5.jar to /home/romain/exo/exo-working/eXoPlatform-4.0.4/lib/httpclient-4.2.5.jar
+	     [copy] Copying /home/romain/exo/exo-working/eXoPlatform-4.0.4/extensions/bonita/lib/httpcore-4.2.4.jar to /home/romain/exo/exo-working/eXoPlatform-4.0.4/lib/httpcore-4.2.4.jar
+	     [copy] Copying /home/romain/exo/exo-working/eXoPlatform-4.0.4/extensions/bonita/lib/httpmime-4.2.5.jar to /home/romain/exo/exo-working/eXoPlatform-4.0.4/lib/httpmime-4.2.5.jar
+	     [copy] Copying 1 file to /home/romain/exo/exo-working/eXoPlatform-4.0.4/webapps
+	     [copy] Copying /home/romain/exo/exo-working/eXoPlatform-4.0.4/extensions/bonita/webapps/bonita-extension.war to /home/romain/exo/exo-working/eXoPlatform-4.0.4/webapps/bonita-extension.war
+	Done.
+
+	 # ===============================
+	 # Extension bonita installed.
+	 # ===============================
+
+Then, type command 
+
+	rm lib/httpclient-4.1.2.jar lib/httpcore-4.1.2.jar
+	cp extensions/bonita/bonita .
+	cp extensions/bonita/bin/* bin/
+	
+Then edit file $EXO_HOME/gatein/conf/configuration.properties and add this at the end :
+	
+	#Bonita
+	org.exoplatform.bonita.systemuser=john
+	org.exoplatform.bonita.systempassword=!p@ssw0rd!
+	org.exoplatform.bonita.port=9090
+	org.exoplatform.bonita.host=localhost
+
+	org.exoplatform.bonita.default.password=!p@ssw0rd!
+	org.exoplatform.bonita.default.group=consulting
+	org.exoplatform.bonita.default.role=member
+	
+
+### Builded version : 	
+If you prefer to take the version builded :
+Unzip  eXo-Platform-bonita-extension.zip in $EXO_HOME
+
+# Start
+Launch $EXO_HOME/start_eXo.sh
+When server is started, go on http://localhost:8080/portal
+
+Create the first user with informations you want. We will name him James. Just set "password" as password for root (this is used in the sample workflow).
