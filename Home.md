@@ -14,7 +14,7 @@ Getting Started
 
 
 3. Follow the build instructions in the [README](https://github.com/exo-addons/bonita-extension/blob/master/README.md).
-4. Follow the [ManualBuild](https://github.com/exo-addons/bonita-extension/wiki/ManualBuild) instructions to learn how to package bonita and the extension within the eXo Platform bundle.
+4. Follow the [Manual Build](https://github.com/exo-addons/bonita-extension/wiki/Manual Build) instructions to learn how to package bonita and the extension within the eXo Platform bundle.
 5. Follow the [Install Guide](https://github.com/exo-addons/bonita-extension/wiki/InstallGuide) to Learn how to install the package and the sample processes 
 6. Finally, read the [User Guide](https://github.com/exo-addons/bonita-extension/wiki/User-Guide) to learn how to use the features of the extension.
  
