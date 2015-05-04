@@ -72,6 +72,8 @@ and add this in this file :
 It's indicated to bonita-client in eXoServer where he can find his properties file.
 
 
+Copy the jar resulting from the build of module bonita-filter ${BONITA_SRC_DIR}/bonita-filter/target/bonita-extension-filter-x.X.jar to ${BONITA_HOME}/webapps/bonita/WEB-INF/lib/
+
 Edit $BONITA_HOME/webapps/bonita/WEB-INF/web.xml, and add filter declaration :
 
 		<filter>
