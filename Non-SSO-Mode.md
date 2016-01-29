@@ -9,6 +9,7 @@ You can autofill the field "Server Url" by adding this property in gatein/conf/e
 `bonita.server.url=http://bonitaServerName`
 
 Enter your bonita information and save configuration. Then, the portlet will get task list and process list from Bonita Instance :
+
 ![Bonita Portlet](https://raw.githubusercontent.com/exo-addons/bonita-extension/develop/doc/img/bonita-portlet.png)
 
 By clicking on a task in your task list, or on a process in the process list, you will be redirect to Bonita Portal. 
